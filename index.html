@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dezaktywator Bomby</title>
+
+<style>
+body {
+    background: #0a0a0a;
+    color: #00ff9f;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    border: 2px solid #00ff9f;
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 0 20px #00ff9f;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    margin-bottom: 20px;
+    background: black;
+    border: 1px solid #00ff9f;
+    color: #00ff9f;
+    text-align: center;
+}
+
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.red { background: #ff0033; color: white; }
+.green { background: #00cc66; color: white; }
+.blue { background: #0099ff; color: white; }
+
+.status {
+    margin-top: 20px;
+    height: 20px;
+}
+
+.success {
+    box-shadow: 0 0 30px #00ff9f;
+}
+
+.boom {
+    background: red !important;
+    color: white !important;
+    box-shadow: 0 0 40px red !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+    <h1>💣 Panel</h1>
+
+    <input id="kod" placeholder="Wpisz kod">
+
+    <div>
+        <button class="red" onclick="sprawdz('red')">Czerwony</button>
+        <button class="green" onclick="sprawdz('green')">Zielony</button>
+        <button class="blue" onclick="sprawdz('blue')">Niebieski</button>
+    </div>
+
+    <div class="status" id="status"></div>
+</div>
+
+<script>
+function sprawdz(kolor) {
+    const kod = document.getElementById("kod").value;
+    const statusEl = document.getElementById("status");
+    const box = document.getElementById("box");
+
+    // reset stylu
+    box.classList.remove("boom", "success");
+
+    if (kod === "7355608" && kolor === "blue") {
+        statusEl.textContent = "✅ Bomba rozbrojona";
+        statusEl.style.color = "#00ff9f";
+        box.classList.add("success");
+    } else {
+        statusEl.textContent = "💥 BOOM!";
+        statusEl.style.color = "white";
+        box.classList.add("boom");
+    }
+}
+</script>
+
+</body>
+</html>
